@@ -42,6 +42,34 @@ main{max-width:1120px;margin:0 auto;padding:34px 22px 80px}.section{padding:34px
 .examples{display:grid;gap:10px}.example h3{font-size:15px;margin:0 0 7px;color:var(--gold)}
 .portfolio-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.note{border-left:2px solid var(--gold);padding:12px 14px;background:rgba(16,41,67,.55);font-size:12px;color:var(--muted)}
 .disclaimer{background:rgba(233,189,115,.08);border:1px solid rgba(233,189,115,.4);border-radius:14px;padding:20px;color:#e6d8c0;font-size:13px}
+
+/* Consolidated portfolio comparison */
+.portfolio-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 18px}
+.portfolio-kpi{padding:18px 20px;border:1px solid rgba(40,186,255,.28);border-radius:15px;background:linear-gradient(145deg,rgba(17,48,73,.98),rgba(7,23,39,.98));min-width:0}
+.portfolio-kpi .name{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.portfolio-kpi .value{font-size:clamp(25px,3vw,34px);font-weight:800;color:var(--gold);line-height:1.2;margin:7px 0}
+.portfolio-kpi .sub{font-size:11px;color:var(--muted)}
+.performance-visual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.performance-card{padding:17px;border:1px solid var(--line);border-radius:14px;background:rgba(8,27,45,.88);min-width:0}
+.performance-card h3{font-size:14px;color:#fff;margin:0 0 14px}
+.metric-line{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);margin:10px 0 6px}
+.metric-line strong{color:#fff;font-weight:700;white-space:nowrap}
+.metric-track{height:7px;background:rgba(2,12,22,.85);border-radius:20px;overflow:hidden;border:1px solid rgba(93,177,226,.16)}
+.metric-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:18px 0}
+.data-table th:first-child,.data-table td:first-child{position:sticky;left:0;background:#0b2034;z-index:1}
+.data-table th:first-child{background:#112b45}
+.data-table tbody tr:hover td{background:rgba(40,186,255,.055)}
+.section h3{font-size:16px;color:#e8f1fa;margin:24px 0 10px}
+.section{scroll-margin-top:135px}
+.hero{position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 80% 25%,rgba(40,186,255,.14),transparent 34%)}
+.stat{transition:transform .2s ease,border-color .2s ease}.stat:hover{transform:translateY(-3px);border-color:rgba(233,189,115,.55)}
+.example{padding:20px 22px;border-left:2px solid var(--gold)}
+.note{border-radius:0 10px 10px 0}
+@media(max-width:800px){.portfolio-kpis,.performance-visual{grid-template-columns:1fr}.data-table{font-size:12px}.data-table th,.data-table td{padding:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
 footer{padding:24px;text-align:center;color:#72879b;font-size:10px;letter-spacing:.16em}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{min-height:0}.step:not(:last-child):after{display:none}}
 @media(max-width:1000px){.blocks{grid-template-columns:repeat(3,minmax(0,1fr))}.block:last-child{grid-column:auto}}
@@ -59,7 +87,7 @@ footer{padding:24px;text-align:center;color:#72879b;font-size:10px;letter-spacin
 <section class="section" id="detectors"><h2 data-k="detectors"></h2><p class="section-intro" data-k="detectorsText"></p><div class="detectors" id="detectors-list"></div></section>
 <section class="section" id="stress"><h2 data-k="stress"></h2><p class="section-intro" data-k="stressText"></p><div class="stress-grid" id="stress-visual"></div><div class="stress-summary"><strong>305 candidates tested</strong><span>Positive candidates remaining after removing the strongest trades</span></div></section>
 <section class="section" id="portfolio"><h2 data-k="portfolio"></h2><p class="section-intro" data-k="portfolioText"></p><h3 data-k="example"></h3><div class="examples" id="examples"></div></section>
-<section class="section" id="performance"><h2 data-k="portfolios"></h2><p class="section-intro" data-k="portfolioIntro"></p><div class="table-wrap"><table class="data-table"><thead id="performance-head"></thead><tbody id="performance-body"></tbody></table></div><div class="portfolio-notes" id="portfolio-notes"></div></section>
+<section class="section" id="performance"><h2 data-k="portfolios"></h2><p class="section-intro" data-k="portfolioIntro"></p><div class="portfolio-kpis" id="portfolio-kpis"></div><div class="performance-visual" id="performance-visual"></div><div class="table-wrap"><table class="data-table"><thead id="performance-head"></thead><tbody id="performance-body"></tbody></table></div><div class="portfolio-notes" id="portfolio-notes"></div></section>
 <section class="section" id="execution"><h2 data-k="execution"></h2><p class="section-intro" data-k="executionText"></p></section>
 <section class="section" id="disclaimer"><h2 data-k="disclaimer"></h2><div class="disclaimer" data-k="disclaimerText"></div></section>
 </main><footer>APOLLO · PARTNERSHIP PORTAL</footer>
@@ -70,7 +98,7 @@ const ids=["overview","method","portfolio","performance","disclaimer"];
 const lang=document.getElementById("language");
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function render(code){
- const d=window.ABOUT_I18N[code]||window.ABOUT_I18N.en;document.documentElement.lang=code;lang.value=code;localStorage.setItem("apollo-language",code);
+ const d=window.ABOUT_I18N[code]||window.ABOUT_I18N.en;document.documentElement.lang=code;lang.value=code;try{localStorage.setItem("apollo-language",code)}catch(e){}
  document.querySelectorAll("[data-k]").forEach(n=>{const v=d[n.dataset.k];if(typeof v==="string")n.textContent=v});
  const nav=document.getElementById("section-nav");nav.innerHTML="";
  d.nav.forEach((label,i)=>{const a=el("a","",label);a.href="#"+ids[i];nav.append(a)});
@@ -82,8 +110,17 @@ function render(code){
  const ex=document.getElementById("examples");ex.innerHTML="";d.exampleRows.forEach(x=>{const n=el("div","example");n.append(el("h3","",x[0]),el("p","",x[1]));ex.append(n)});
  const ph=document.getElementById("performance-head");ph.innerHTML="";const tr=el("tr");d.performanceHeaders.forEach(x=>tr.append(el("th","",x)));ph.append(tr);
  const pb=document.getElementById("performance-body");pb.innerHTML="";d.performanceRows.forEach(row=>{const r=el("tr");row.forEach(v=>r.append(el("td","",v)));pb.append(r)});
+ // Visual comparison is derived from the same translated performance table, not separate hard-coded figures.
+ const kpis=document.getElementById("portfolio-kpis");kpis.innerHTML="";
+ const headers=d.performanceHeaders.slice(1); const returnRow=d.performanceRows.find(r=>/return|доход|lợi nhuận|reditus|रिटर्न/i.test(r[0]));
+ const ddRow=d.performanceRows.find(r=>/drawdown|просад|sụt giảm|detrimentum|ड्रॉडाउन/i.test(r[0]));
+ headers.forEach((name,i)=>{const card=el("div","portfolio-kpi");card.append(el("div","name",name),el("div","value",returnRow?returnRow[i+1]:"—"),el("div","sub",ddRow?ddRow[0]+": "+ddRow[i+1]:""));kpis.append(card)});
+ const visual=document.getElementById("performance-visual");visual.innerHTML="";
+ headers.forEach((name,i)=>{const card=el("div","performance-card");card.append(el("h3","",name));
+   [[returnRow,"Return"],[ddRow,"Drawdown"]].forEach(pair=>{if(!pair[0])return;const row=pair[0],raw=String(row[i+1]||"");const num=parseFloat(raw.replace(/[^0-9.,-]/g,"").replace(",","."));const max=pair[1]==="Return"?50:5;const line=el("div","metric-line");line.append(el("span","",row[0]),el("strong","",raw));const track=el("div","metric-track"),fill=el("div","metric-fill");fill.style.width=Math.max(0,Math.min(100,(num/max)*100))+"%";track.append(fill);card.append(line,track)});
+   visual.append(card)});
  const pn=document.getElementById("portfolio-notes");pn.innerHTML="";["orpheusNote","aNote","comboNote"].forEach(k=>pn.append(el("div","note",d[k])));
 }
-lang.addEventListener("change",e=>render(e.target.value));render(localStorage.getItem("apollo-language")||"en");
+lang.addEventListener("change",e=>render(e.target.value));let saved="en";try{saved=localStorage.getItem("apollo-language")||"en"}catch(e){}render(saved);
 </script>
 </body></html>
