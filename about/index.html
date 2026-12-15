@@ -25,7 +25,14 @@ main{max-width:1120px;margin:0 auto;padding:34px 22px 80px}.section{padding:34px
 .step b,.block b{color:var(--gold);display:block;margin-bottom:9px;font-size:14px;line-height:1.35}
 .step p,.block p,.example p{font-size:12px;color:var(--muted);margin:0;line-height:1.65}
 .block,.detector,.example{background:linear-gradient(145deg,#102943,#091a2b);border:1px solid var(--line);border-radius:13px;padding:17px}
-.blocks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.block:last-child{grid-column:1/-1}.stage{font-size:10px;letter-spacing:.1em;color:var(--cyan);display:block;margin-bottom:8px}
+.blocks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-top:22px;counter-reset:analysis}
+.block{position:relative;min-height:218px;padding:20px 16px 18px;overflow:hidden;background:linear-gradient(160deg,rgba(17,48,73,.98),rgba(7,23,39,.98));border-color:rgba(40,186,255,.25);transition:transform .2s ease,border-color .2s ease}
+.block:before{counter-increment:analysis;content:"0" counter(analysis);display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:16px;border-radius:10px;background:rgba(233,189,115,.1);border:1px solid rgba(233,189,115,.42);color:var(--gold);font-size:12px;font-weight:800}
+.block:after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),rgba(40,186,255,.15))}
+.block:hover{transform:translateY(-4px);border-color:rgba(233,189,115,.65)}
+.block b{font-size:13px;min-height:36px}
+.stage{display:inline-block;font-size:9px;letter-spacing:.08em;color:var(--cyan);border:1px solid rgba(40,186,255,.25);background:rgba(40,186,255,.07);border-radius:20px;padding:4px 8px;margin:0 0 12px}
+.block p{font-size:11px;line-height:1.6}
 .detectors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.detector{font-weight:600;color:#f2f6fb}.detector:before{content:"✦";color:var(--gold);margin-right:9px}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:18px 0}.data-table{border-collapse:collapse;width:100%;min-width:580px;font-size:13px}.data-table th,.data-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}.data-table th{background:#112b45;color:var(--gold);font-weight:700}.data-table tr:last-child td{border-bottom:0}.data-table td{color:#d6e2ee}
 .examples{display:grid;gap:10px}.example h3{font-size:15px;margin:0 0 7px;color:var(--gold)}
@@ -33,8 +40,8 @@ main{max-width:1120px;margin:0 auto;padding:34px 22px 80px}.section{padding:34px
 .disclaimer{background:rgba(233,189,115,.08);border:1px solid rgba(233,189,115,.4);border-radius:14px;padding:20px;color:#e6d8c0;font-size:13px}
 footer{padding:24px;text-align:center;color:#72879b;font-size:10px;letter-spacing:.16em}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{min-height:0}.step:not(:last-child):after{display:none}}
-@media(max-width:800px){.steps{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.detectors{grid-template-columns:repeat(2,1fr)}.portfolio-notes{grid-template-columns:1fr}.hero{padding-top:55px}}
-@media(max-width:520px){.blocks{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step{padding:18px}.step:before{margin-bottom:12px}.block:last-child{grid-column:auto}.steps{grid-template-columns:1fr}.detectors{grid-template-columns:1fr}.head-right{gap:9px}.back{font-size:10px}}
+@media(max-width:1000px){.blocks{grid-template-columns:repeat(3,minmax(0,1fr))}.block:last-child{grid-column:auto}}\n@media(max-width:800px){.blocks{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.detectors{grid-template-columns:repeat(2,1fr)}.portfolio-notes{grid-template-columns:1fr}.hero{padding-top:55px}}
+@media(max-width:520px){.blocks{grid-template-columns:1fr}.block{min-height:0}.block b{min-height:0}.steps{grid-template-columns:1fr}.step{padding:18px}.step:before{margin-bottom:12px}.block:last-child{grid-column:auto}.steps{grid-template-columns:1fr}.detectors{grid-template-columns:1fr}.head-right{gap:9px}.back{font-size:10px}}
 </style>
 </head>
 <body>
