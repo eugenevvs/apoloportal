@@ -44,6 +44,18 @@ main{max-width:1120px;margin:0 auto;padding:34px 22px 80px}.section{padding:34px
 .disclaimer{background:rgba(233,189,115,.08);border:1px solid rgba(233,189,115,.4);border-radius:14px;padding:20px;color:#e6d8c0;font-size:13px}
 
 /* Consolidated portfolio comparison */
+.performance-profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 24px}
+.profile-card{position:relative;overflow:hidden;padding:21px;border:1px solid rgba(40,186,255,.28);border-radius:16px;background:linear-gradient(155deg,rgba(18,51,77,.98),rgba(6,22,37,.98));min-width:0}
+.profile-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),var(--cyan),transparent)}
+.profile-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#dce8f4;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.profile-return{font-size:clamp(29px,3.5vw,39px);font-weight:800;color:var(--gold);line-height:1.15;margin:15px 0 4px;letter-spacing:-.04em}
+.profile-caption{font-size:10px;color:var(--muted);margin-bottom:17px}
+.profile-dd{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.profile-dd strong{color:#fff}
+.profile-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:16px}
+.profile-metric span{display:block;font-size:9px;color:var(--muted);line-height:1.35;margin-bottom:3px}
+.profile-metric strong{display:block;font-size:15px;color:#eaf3fb;font-weight:700}
+
 .portfolio-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 18px}
 .portfolio-kpi{padding:18px 20px;border:1px solid rgba(40,186,255,.28);border-radius:15px;background:linear-gradient(145deg,rgba(17,48,73,.98),rgba(7,23,39,.98));min-width:0}
 .portfolio-kpi .name{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -87,7 +99,7 @@ footer{padding:24px;text-align:center;color:#72879b;font-size:10px;letter-spacin
 <section class="section" id="detectors"><h2 data-k="detectors"></h2><p class="section-intro" data-k="detectorsText"></p><div class="detectors" id="detectors-list"></div></section>
 <section class="section" id="stress"><h2 data-k="stress"></h2><p class="section-intro" data-k="stressText"></p><div class="stress-grid" id="stress-visual"></div><div class="stress-summary"><strong>305 candidates tested</strong><span>Positive candidates remaining after removing the strongest trades</span></div></section>
 <section class="section" id="portfolio"><h2 data-k="portfolio"></h2><p class="section-intro" data-k="portfolioText"></p><h3 data-k="example"></h3><div class="examples" id="examples"></div></section>
-<section class="section" id="performance"><h2 data-k="portfolios"></h2><p class="section-intro" data-k="portfolioIntro"></p><div class="portfolio-kpis" id="portfolio-kpis"></div><div class="performance-visual" id="performance-visual"></div><div class="table-wrap"><table class="data-table"><thead id="performance-head"></thead><tbody id="performance-body"></tbody></table></div><div class="portfolio-notes" id="portfolio-notes"></div></section>
+<section class="section" id="performance"><h2 data-k="portfolios"></h2><p class="section-intro" data-k="portfolioIntro"></p><div class="performance-profile" id="performance-profile"></div><div class="table-wrap"><table class="data-table"><thead id="performance-head"></thead><tbody id="performance-body"></tbody></table></div><div class="portfolio-notes" id="portfolio-notes"></div></section>
 <section class="section" id="execution"><h2 data-k="execution"></h2><p class="section-intro" data-k="executionText"></p></section>
 <section class="section" id="disclaimer"><h2 data-k="disclaimer"></h2><div class="disclaimer" data-k="disclaimerText"></div></section>
 </main><footer>APOLLO · PARTNERSHIP PORTAL</footer>
@@ -110,15 +122,19 @@ function render(code){
  const ex=document.getElementById("examples");ex.innerHTML="";d.exampleRows.forEach(x=>{const n=el("div","example");n.append(el("h3","",x[0]),el("p","",x[1]));ex.append(n)});
  const ph=document.getElementById("performance-head");ph.innerHTML="";const tr=el("tr");d.performanceHeaders.forEach(x=>tr.append(el("th","",x)));ph.append(tr);
  const pb=document.getElementById("performance-body");pb.innerHTML="";d.performanceRows.forEach(row=>{const r=el("tr");row.forEach(v=>r.append(el("td","",v)));pb.append(r)});
- // Visual comparison is derived from the same translated performance table, not separate hard-coded figures.
- const kpis=document.getElementById("portfolio-kpis");kpis.innerHTML="";
- const headers=d.performanceHeaders.slice(1); const returnRow=d.performanceRows.find(r=>/return|доход|lợi nhuận|reditus|रिटर्न/i.test(r[0]));
- const ddRow=d.performanceRows.find(r=>/drawdown|просад|sụt giảm|detrimentum|ड्रॉडाउन/i.test(r[0]));
- headers.forEach((name,i)=>{const card=el("div","portfolio-kpi");card.append(el("div","name",name),el("div","value",returnRow?returnRow[i+1]:"—"),el("div","sub",ddRow?ddRow[0]+": "+ddRow[i+1]:""));kpis.append(card)});
- const visual=document.getElementById("performance-visual");visual.innerHTML="";
- headers.forEach((name,i)=>{const card=el("div","performance-card");card.append(el("h3","",name));
-   [[returnRow,"Return"],[ddRow,"Drawdown"]].forEach(pair=>{if(!pair[0])return;const row=pair[0],raw=String(row[i+1]||"");const num=parseFloat(raw.replace(/[^0-9.,-]/g,"").replace(",","."));const max=pair[1]==="Return"?50:5;const line=el("div","metric-line");line.append(el("span","",row[0]),el("strong","",raw));const track=el("div","metric-track"),fill=el("div","metric-fill");fill.style.width=Math.max(0,Math.min(100,(num/max)*100))+"%";track.append(fill);card.append(line,track)});
-   visual.append(card)});
+ // Portfolio profile cards are generated from the translated source table.
+ const profiles=document.getElementById("performance-profile");profiles.innerHTML="";
+ const rows=d.performanceRows; const metricRows=[rows[5],rows[7],rows[4],rows[3]];
+ headers.forEach((name,i)=>{
+   const card=el("article","profile-card");
+   const head=el("div","profile-head",name);card.append(head);
+   const ret=el("div","profile-return",rows[1]?.[i+1]||"—");card.append(ret);
+   const cap=el("div","profile-caption",rows[1]?.[0]||"");card.append(cap);
+   const dd=el("div","profile-dd");dd.append(el("span","",rows[2]?.[0]||"Drawdown"),el("strong","",rows[2]?.[i+1]||"—"));card.append(dd);
+   const grid=el("div","profile-metrics");
+   metricRows.forEach(row=>{if(!row)return;const item=el("div","profile-metric");item.append(el("span","",row[0]),el("strong","",row[i+1]||"—"));grid.append(item)});
+   card.append(grid);profiles.append(card);
+ });
  const pn=document.getElementById("portfolio-notes");pn.innerHTML="";["orpheusNote","aNote","comboNote"].forEach(k=>pn.append(el("div","note",d[k])));
 }
 lang.addEventListener("change",e=>render(e.target.value));let saved="en";try{saved=localStorage.getItem("apollo-language")||"en"}catch(e){}render(saved);
