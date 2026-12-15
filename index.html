@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Apollo Partnership Portal">
+  <title>Apollo | Partnership Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Vietnamese:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --gold:#e9bd73; --cyan:#20baff; --ink:#061321; --white:#f5f8fc; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; width:100%; min-height:100%; background:#04101d; color:var(--white); font-family:Inter,"Noto Sans Devanagari",sans-serif; }
+    body { min-height:100svh; overflow:hidden; }
+    .scene { position:relative; min-height:100svh; width:100%; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; }
+    .scene:before { content:""; position:absolute; inset:0; z-index:-2; background:url("assets/apollo-hero.png") 42% center/cover no-repeat; transform:scale(1.015); }
+    .scene:after { content:""; position:absolute; inset:0; z-index:-1; background:
+      linear-gradient(90deg,rgba(2,10,20,.12) 0%,rgba(2,10,20,.16) 35%,rgba(2,10,20,.66) 58%,rgba(2,10,20,.76) 100%),
+      linear-gradient(0deg,rgba(2,10,20,.88) 0%,rgba(2,10,20,.06) 46%,rgba(2,10,20,.38) 100%); }
+    header { height:76px; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(22px,5vw,76px); flex-shrink:0; }
+    .brand { font-weight:800; letter-spacing:.28em; font-size:clamp(20px,2.1vw,30px); text-shadow:0 2px 18px #000; }
+    .portal-label { letter-spacing:.28em; font-size:11px; color:#d9e6f5; font-weight:600; }
+    .language { appearance:none; border:1px solid rgba(218,235,255,.36); color:#fff; background:rgba(3,16,30,.62); border-radius:20px; padding:9px 32px 9px 13px; font:600 12px Inter,sans-serif; cursor:pointer; }
+    .language-wrap { position:relative; }
+    .language-wrap:after { content:"⌄"; position:absolute; right:13px; top:5px; pointer-events:none; color:var(--gold); }
+    main { width:min(94vw,1500px); margin:auto; padding:8px 0 26px; display:flex; flex-direction:column; align-items:flex-end; }
+    .intro { width:min(58%,760px); margin:0 2.2% 24px 0; text-align:left; }
+    .eyebrow { color:var(--gold); letter-spacing:.23em; font-size:11px; font-weight:700; margin-bottom:15px; }
+    h1 { font-size:clamp(32px,4.2vw,64px); line-height:1.04; letter-spacing:-.045em; margin:0 0 16px; max-width:760px; text-shadow:0 4px 24px #000; }
+    .subtitle { color:#d6e3f2; font-size:clamp(13px,1.1vw,17px); line-height:1.55; max-width:610px; }
+    .about-link { width:min(58%,760px); min-height:108px; margin:0 2.2% 28px 0; display:flex; align-items:center; gap:22px; padding:18px 30px; text-decoration:none; color:#fff; border:1.5px solid var(--gold); border-radius:24px; background:linear-gradient(110deg,rgba(8,28,49,.94),rgba(4,20,39,.78)); box-shadow:0 0 18px rgba(32,186,255,.26),inset 0 0 22px rgba(32,186,255,.08); transition:.2s ease; }
+    .about-link:hover { transform:translateY(-3px); box-shadow:0 0 30px rgba(32,186,255,.48),0 0 22px rgba(233,189,115,.22); }
+    .about-icon { width:54px; height:54px; border:1px solid rgba(233,189,115,.8); border-radius:16px; display:grid; place-items:center; color:var(--gold); font-size:26px; flex-shrink:0; }
+    .about-title { display:block; font-size:clamp(22px,2.5vw,36px); font-weight:800; letter-spacing:.05em; }
+    .about-desc { display:block; color:#c6d8ea; font-size:12px; margin-top:7px; }
+    .arrow { margin-left:auto; color:var(--gold); font-size:34px; }
+    .partner-block { width:100%; margin-top:0; }
+    .section-title { display:flex; align-items:center; gap:18px; justify-content:center; color:#f1d39f; font-size:11px; letter-spacing:.28em; font-weight:700; margin:0 0 15px; text-align:center; }
+    .section-title:before,.section-title:after { content:""; height:1px; width:min(10vw,130px); background:linear-gradient(90deg,transparent,var(--gold)); }
+    .section-title:after { transform:scaleX(-1); }
+    .tiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+    .tile { min-height:104px; padding:14px 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-decoration:none; text-align:center; color:#f4f7fb; border:1px solid rgba(32,186,255,.76); border-radius:16px; background:linear-gradient(145deg,rgba(7,28,49,.9),rgba(3,15,29,.88)); box-shadow:inset 0 0 20px rgba(32,186,255,.07),0 0 12px rgba(32,186,255,.12); transition:.2s ease; font-size:clamp(11px,.95vw,14px); font-weight:700; }
+    .tile:hover { transform:translateY(-4px); border-color:var(--gold); box-shadow:0 0 22px rgba(32,186,255,.3); }
+    .tile-icon { color:var(--gold); font-size:25px; line-height:1; }
+    footer { flex-shrink:0; text-align:center; padding:0 12px 13px; color:rgba(209,225,241,.55); font-size:9px; letter-spacing:.18em; }
+    @media (max-height:720px) and (min-width:761px) {
+      header { height:58px; } main { padding:0 0 12px; } .intro { margin-bottom:12px; } h1 { font-size:clamp(28px,3.5vw,48px); } .about-link { min-height:82px; margin-bottom:16px; } .tile { min-height:82px; padding:10px; } .section-title { margin-bottom:10px; }
+    }
+    @media (max-width:760px) {
+      body { overflow:auto; }
+      .scene { min-height:100svh; }
+      .scene:before { background-position:28% top; }
+      .scene:after { background:linear-gradient(180deg,rgba(2,10,20,.15),rgba(2,10,20,.76) 35%,rgba(2,10,20,.96) 100%); }
+      header { height:66px; padding:0 18px; } .portal-label { display:none; }
+      main { width:calc(100% - 32px); align-items:stretch; padding:25vh 0 22px; }
+      .intro,.about-link { width:100%; margin:0 0 18px; }
+      .intro { text-align:center; } .eyebrow { font-size:9px; } h1 { font-size:34px; } .subtitle { margin:auto; }
+      .about-link { min-height:84px; padding:14px 16px; gap:13px; border-radius:17px; }
+      .about-icon { width:42px; height:42px; font-size:20px; } .about-title { font-size:22px; } .about-desc { font-size:10px; }
+      .section-title { font-size:9px; letter-spacing:.16em; gap:8px; }
+      .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+      .tile { min-height:78px; font-size:12px; }
+      .tile:last-child { grid-column:1 / -1; }
+      footer { padding:0 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="scene">
+  <header>
+    <div class="brand">APOLLO</div>
+    <div class="portal-label" data-i18n="portal">PARTNERSHIP PORTAL</div>
+    <div class="language-wrap">
+      <select class="language" id="language" aria-label="Select language">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="la">Lingua Latina</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow" data-i18n="eyebrow">INTELLIGENT TRADING TECHNOLOGY</div>
+      <h1 data-i18n="headline">Intelligence behind the strategy.</h1>
+      <div class="subtitle" data-i18n="sub">Discover Apollo. Explore the technology. Find your partnership opportunity.</div>
+    </section>
+
+    <a class="about-link" href="about/" aria-label="About Apollo">
+      <span class="about-icon">✧</span>
+      <span>
+        <span class="about-title" data-i18n="about">ABOUT APOLLO</span>
+        <span class="about-desc" data-i18n="aboutSub">Technology · Strategy Selection · Portfolios · Performance</span>
+      </span>
+      <span class="arrow">→</span>
+    </a>
+
+    <section class="partner-block">
+      <div class="section-title" data-i18n="partners">PARTNERSHIP OPPORTUNITIES</div>
+      <div class="tiles">
+        <a class="tile" href="brokers/"><span class="tile-icon">▥</span><span data-i18n="brokers">For Brokers</span></a>
+        <a class="tile" href="ib-partners/"><span class="tile-icon">♧</span><span data-i18n="ib">For IB Partners</span></a>
+        <a class="tile" href="mlm-networks/"><span class="tile-icon">⌘</span><span data-i18n="mlm">For MLM Networks</span></a>
+        <a class="tile" href="call-centers/"><span class="tile-icon">◉</span><span data-i18n="call">For Call Centers</span></a>
+        <a class="tile" href="sales-managers/"><span class="tile-icon">▣</span><span data-i18n="sales">For Sales Managers</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>APOLLO · PARTNERSHIP PORTAL</footer>
+</div>
+<script src="translations.js"></script>
+<script>
+  const select = document.getElementById("language");
+  const saved = localStorage.getItem("apollo-language") || "en";
+  function applyLanguage(lang) {
+    const dict = window.APOLLO_I18N[lang] || window.APOLLO_I18N.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    select.value = lang;
+    localStorage.setItem("apollo-language", lang);
+  }
+  select.addEventListener("change", e => applyLanguage(e.target.value));
+  applyLanguage(saved);
+</script>
+</body>
+</html>
